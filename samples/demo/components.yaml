@@ -1,4 +1,4 @@
-# An agent. Replace <digest> with the digest of the image you pushed.
+# An agent.
 apiVersion: openchoreo.dev/v1alpha1
 kind: Component
 metadata:
@@ -47,7 +47,7 @@ spec:
         envBindings:
           address: HELPER_URL
   container:
-    image: localhost:10082/session-agent@sha256:<digest>
+    image: ghcr.io/rashadism/substrate-openchoreo-samples/session-agent@sha256:db615f59bfee3669f0c6e558c4bc93486b052cd4943987198fb10bbe711d4b2f
     env:
       - key: GREETING
         value: hello from notes-agent
@@ -84,7 +84,7 @@ spec:
       type: HTTP
       port: 80
   container:
-    image: localhost:10082/session-agent@sha256:<digest>
+    image: ghcr.io/rashadism/substrate-openchoreo-samples/session-agent@sha256:db615f59bfee3669f0c6e558c4bc93486b052cd4943987198fb10bbe711d4b2f
     env:
       - key: GREETING
         value: hello from helper-agent

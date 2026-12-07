@@ -11,26 +11,14 @@ A local k3d cluster with [Agent Substrate](https://ate.dev), OpenChoreo and its 
 ## Install
 
 ```bash
-local/install.sh --version latest-dev --with-build
+local/install.sh --version latest-dev
 ```
 
-Other options are passed on to OpenChoreo's `install/k3d/k3d-install.sh`.
+Other options are passed on to OpenChoreo's `install/k3d/k3d-install.sh`. Nothing is built on your machine.
 
 Agent Substrate is installed from charts built off [agent-substrate/substrate#4149](https://github.com/agent-substrate/substrate/pull/4149). Set `SUBSTRATE_REGISTRY` to pull them from another registry.
 
 ## Run the demo
-
-Build the sample agent and push it to the cluster's registry:
-
-```bash
-docker build -t localhost:10082/session-agent:dev samples/session-agent
-```
-
-```bash
-docker push localhost:10082/session-agent:dev
-```
-
-Put the digest the push prints in place of `<digest>` in `samples/demo/components.yaml`, then apply the demo:
 
 ```bash
 kubectl --context k3d-openchoreo apply -f samples/demo/
@@ -70,7 +58,9 @@ The rest of the session API is in the chart's README, `install/helm/agent-substr
 |---|---|
 | `samples/platform` | The project type, the agent component type and the session roles. `install.sh` applies them. |
 | `samples/demo` | A project with two agents, a service and a component that calls an agent |
-| `samples/session-agent` | The agent the demo runs |
+| `samples/session-agent` | The agent the demo runs, published as `ghcr.io/rashadism/substrate-openchoreo-samples/session-agent` |
+
+To run your own build of the agent, install with `--with-build`, push the image to `localhost:10082` and put its digest in `samples/demo/components.yaml`.
 
 ## OpenChoreo with agent support
 
