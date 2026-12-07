@@ -19,7 +19,7 @@ CONTROL_PLANE_NS="openchoreo-control-plane"
 DATA_PLANE_NS="openchoreo-data-plane"
 # The OpenChoreo components with agent support, built from rashadism/openchoreo at this commit.
 OPENCHOREO_IMAGES="${OPENCHOREO_IMAGES:-ghcr.io/rashadism/openchoreo}"
-OPENCHOREO_TAG="${OPENCHOREO_TAG:-8a7c9c8c6}"
+OPENCHOREO_TAG="${OPENCHOREO_TAG:-772f838da}"
 # OpenChoreo's workflow plane registry, as the host and the cluster see it.
 REGISTRY_IN_CLUSTER="host.k3d.internal:10082"
 

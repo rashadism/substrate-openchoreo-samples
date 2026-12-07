@@ -76,11 +76,11 @@ for crd in components componenttypes clustercomponenttypes componentreleases; do
 helm upgrade openchoreo-control-plane install/helm/openchoreo-control-plane \
   --namespace openchoreo-control-plane --reset-then-reuse-values \
   --set controllerManager.image.repository=ghcr.io/rashadism/openchoreo/controller \
-  --set controllerManager.image.tag=8a7c9c8c6 \
+  --set controllerManager.image.tag=772f838da \
   --set openchoreoApi.image.repository=ghcr.io/rashadism/openchoreo/openchoreo-api \
-  --set openchoreoApi.image.tag=8a7c9c8c6 \
+  --set openchoreoApi.image.tag=772f838da \
   --set clusterGateway.image.repository=ghcr.io/rashadism/openchoreo/cluster-gateway \
-  --set clusterGateway.image.tag=8a7c9c8c6 \
+  --set clusterGateway.image.tag=772f838da \
   --set openchoreoApi.config.agentSubstrate.enabled=true
 ```
 
@@ -90,7 +90,7 @@ With Helm 4, add `--server-side=false` to that command. The upgrade also puts th
 helm upgrade openchoreo-data-plane install/helm/openchoreo-data-plane \
   --namespace openchoreo-data-plane --reset-then-reuse-values \
   --set clusterAgent.image.repository=ghcr.io/rashadism/openchoreo/cluster-agent \
-  --set clusterAgent.image.tag=8a7c9c8c6 \
+  --set clusterAgent.image.tag=772f838da \
   --set clusterAgent.agentSubstrate.gatewayURL=http://ateor-gateway-admin.openchoreo-agent-substrate.svc.cluster.local
 ```
 
